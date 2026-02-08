@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>За Али 🎉</title>
+
+<style>
+body{
+ margin:0;
+ font-family:'Segoe UI',sans-serif;
+ background:#0f0f14;
+ color:white;
+ overflow:hidden;
+}
+
+.page{
+ position:absolute;
+ width:100%;
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ box-sizing:border-box;
+ text-align:center;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .7s ease;
+ background:#0f0f14;
+}
+
+.page.active{
+ opacity:1;
+ pointer-events:auto;
+}
+
+h1{font-size:clamp(28px,6vw,46px);margin-bottom:15px;}
+p{max-width:700px;font-size:clamp(16px,3vw,20px);line-height:1.6;}
+
+img{
+ max-width:85%;
+ max-height:40vh;
+ border-radius:18px;
+ margin:15px 0;
+ box-shadow:0 10px 35px rgba(0,0,0,.5);
+}
+
+button{
+ margin-top:25px;
+ padding:12px 30px;
+ border:none;
+ border-radius:25px;
+ background:#ff4da6;
+ color:white;
+ font-size:18px;
+ cursor:pointer;
+}
+
+button:hover{background:#ff6bb8;}
+
+.confetti{
+ position:fixed;
+ width:10px;
+ height:14px;
+ top:-20px;
+ pointer-events:none;
+ animation:fall linear forwards;
+ z-index:9999;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(720deg);}
+}
+
+.finalGlow{
+ animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+ from{text-shadow:0 0 15px #ff4da6;}
+ to{text-shadow:0 0 40px #ff99cc;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="page active">
+<h1>Хей, Али 🙂</h1>
+<p>
+Добре… това не е просто честитка.
+По-скоро малко дигитално "изненадване" 😄
+Реших да направя нещо по-различно,
+защото ти си човек, с когото винаги има
+забавни моменти, разговори и спомени.
+</p>
+<img src="cover.png">
+<button onclick="nextPage()">Започваме →</button>
+</div>
+
+<div class="page">
+<h1>Малко intro</h1>
+<p>
+Не съм най-добрият с думите,
+но просто исках да кажа —
+радвам се, че сме съученици.
+Винаги правиш атмосферата
+по-лека и по-забавна.
+</p>
+<img src="intro.png">
+<button onclick="nextPage()">→</button>
+</div>
+
+<div class="page">
+<h1>Ние (и простотиите ни)</h1>
+<p>
+Няма да лъжа — имаме си
+доста random моменти 😄
+Глупости, смях, inside jokes…
+И честно казано — точно
+това прави училището
+по-поносимо понякога.
+</p>
+<img src="us.png">
+<button onclick="nextPage()">→</button>
+</div>
+
+<div class="page">
+<h1>Funny section</h1>
+<p>
+Ако някой направи compilation
+на всички простотии —
+вероятно ще стане филм 😂
+Но това са моментите,
+които после се помнят.
+</p>
+<img src="funny.png">
+<button onclick="nextPage()">→</button>
+</div>
+
+<div class="page">
+<h1>Истинската част</h1>
+<p>
+Пожелавам ти просто да си щастлива.
+Да ти се случват хубави неща,
+да не се отказваш лесно
+и да продължаваш да си
+точно толкова готина,
+колкото си.
+</p>
+<img src="wishes.png">
+<button onclick="nextPage()">→</button>
+</div>
+
+<div class="page">
+<h1>Още малко 🙂</h1>
+<p>
+И да — понякога животът е хаос,
+училището е хаос,
+хората са хаос…
+Но ти се справяш.
+И това honestly е доста яко.
+</p>
+<img src="extra.png">
+<button onclick="grandFinale()">Финал →</button>
+</div>
+
+<div class="page" id="finalPage">
+<h1 class="finalGlow">Честит рожден ден, Али 🎉</h1>
+<p>
+Без излишна драма.
+Просто — да ти е супер денят,
+супер годината и
+да има още много смях,
+моменти и хубави спомени.
+
+(И да… obviously трябваше
+да има финален ефект 😄)
+</p>
+<img src="final.png">
+<button onclick="location.reload()">Още веднъж 😄</button>
+</div>
+
+<script>
+let current=0;
+const pages=document.querySelectorAll('.page');
+
+function nextPage(){
+ pages[current].classList.remove('active');
+ current++;
+ pages[current].classList.add('active');
+}
+
+function confettiBurst(){
+ for(let i=0;i<120;i++){
+  const c=document.createElement('div');
+  c.className='confetti';
+  c.style.left=Math.random()*100+'vw';
+  c.style.background=`hsl(${Math.random()*360},90%,60%)`;
+  c.style.animationDuration=3+Math.random()*3+'s';
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),6000);
+ }
+}
+
+function grandFinale(){
+ nextPage();
+ setTimeout(confettiBurst,200);
+}
+</script>
+
+</body>
+</html>
